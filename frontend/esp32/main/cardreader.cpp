@@ -166,7 +166,7 @@ void Card_reader::thread_body()
                 strcpy(cmd, "");
                 break;
             default:
-                fatal_error(format("Unhandled Pattern value: {}", static_cast<int>(active_pattern)).c_str());
+                fatal_error(format("Unhandled Pattern value: %d", static_cast<int>(active_pattern)).c_str());
                 break;
             }
             if (strlen(cmd))

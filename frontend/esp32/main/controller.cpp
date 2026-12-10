@@ -183,7 +183,7 @@ void Controller::run()
         if (util::is_valid(timeout_dur))
         {
             Mqtt::instance().log(format("Set timeout of %d s",
-                                        std::chrono::duration_cast<std::chrono::seconds>(timeout_dur).count()));
+                                        static_cast<int>(std::chrono::duration_cast<std::chrono::seconds>(timeout_dur).count())));
             timeout = current_time + timeout_dur;
             timeout_dur = util::invalid_duration();
         }
@@ -405,7 +405,7 @@ void Controller::check_card(Card_id card_id, bool change_state)
         reader.set_pattern(Card_reader::Pattern::no_entry, 10);
         display.show_message(format("Unknown card\n" CARD_ID_FORMAT "\nswiped", card_id), TFT_YELLOW);
         Mqtt::instance().write_slack(format(":broken_key: Unknown card " CARD_ID_FORMAT " swiped",
-                                            get_identifier().c_str(), card_id), Mqtt::ChannelInfo);
+                                            card_id), Mqtt::ChannelInfo);
         Mqtt::instance().log_unknown_card(card_id);
         break;
                
