@@ -330,6 +330,8 @@ void Controller::handle_timed_unlock()
     else if (util::is_valid(timeout))
     {
         const auto time_left = timeout - util::now();
+        if (time_left < std::chrono::minutes(5))
+            reader.set_sound(Card_reader::Sound::warning_closing);
         if (time_left > std::chrono::seconds(10))
         {
             const int secs_left = std::chrono::duration_cast<std::chrono::seconds>(time_left).count();
@@ -344,6 +346,8 @@ void Controller::handle_timed_unlock()
             }
             display.set_status("Open for\n"+s2, colour);
         }
+        if (time_left < std::chrono::seconds(5))
+            reader.set_sound(Card_reader::Sound::none);
     }
     if (!util::is_valid(timeout))
         state = State::locked;
