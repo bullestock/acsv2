@@ -122,7 +122,9 @@ void app_main()
     if (debug)
         run_console(display);        // never returns
 
-    Mqtt::instance().write_slack(format(":frontend: ACS frontend %s", app_desc->version));
+    const auto version_msg = format(":frontend: ACS frontend %s", app_desc->version);
+    Mqtt::instance().write_slack(version_msg);
+    Mqtt::instance().log(version_msg);
 
     printf("\nStarting application\n");
     display.start_uptime_counter();
@@ -136,7 +138,10 @@ void app_main()
     {
         display.add_progress("OTA check");
         if (!check_ota_update(display))
+        {
             display.add_progress("FAILED!");
+            Mqtt::instance().log("OTA check failed");
+        }
     }
     esp_log_level_set("esp_wifi", ESP_LOG_ERROR);
     esp_log_level_set("wifi", ESP_LOG_ERROR);
